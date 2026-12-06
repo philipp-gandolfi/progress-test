@@ -69,6 +69,13 @@ def pt04(p: Proposal) -> Finding | None:
 def pt05(p: Proposal) -> Finding | None:
     if not p.result_kind:
         return Finding("PT-05", "The kind of result is not named.", True)
+    if p.result_kind == "gross-sales":
+        return Finding(
+            "PT-05",
+            "Success is counted as gross sales. Sales are revenue before costs, not profit, "
+            "and not a result people can use.",
+            True,
+        )
     if p.result_kind in GROSS_KINDS:
         return Finding(
             "PT-05",

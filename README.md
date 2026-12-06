@@ -25,6 +25,12 @@ progress-test demo
 ## What you will see
 
 ```text
+Proposal: MODEL: Showroom for a regional furniture cluster
+  PT-02 BLOCKING The change or the measure is missing: say what changes and what you will check.
+  PT-03 warning  Only a before-and-after comparison: it cannot separate the change from everything else that happened in the same period.
+  PT-05 BLOCKING Success is counted as gross sales. Sales are revenue before costs, not profit, and not a result people can use.
+  PT-06 BLOCKING No review date or no rule for continuing, redesigning or stopping.
+  Result: 3 blocking, 1 warnings
 Proposal: MODEL: Export push for a regional cluster
   PT-03 warning  Only a before-and-after comparison: it cannot separate the change from everything else that happened in the same period.
   PT-04 warning  Only one-time costs: operation, upkeep and training continue after the start.
@@ -46,7 +52,9 @@ Proposals are often judged by what they promise: more sales, more output, a new 
 
 ## What it does
 
-You describe a proposal in a short TOML file: the problem, the change, who acts, the measure that would show success, the comparison, the costs, the people who carry them and the date to decide again. `progress-test check proposal.toml` reads it and names each gap with a rule ID and the reason, for example:
+The checklist is a YAML file, [`checklist.yaml`](src/progress_test/checklist.yaml), with one item per rule; `progress-test checklist` prints it. At a minimum the check reports four gaps: a before-and-after comparison without a comparison group (PT-03), gross sales counted as the result as if they were profit (PT-05), no measure to check (PT-02) and no review date (PT-06). The bundled `gaps.yaml` contains all four, and a test holds the tool to them.
+
+You describe a proposal in a short TOML or YAML file: the problem, the change, who acts, the measure that would show success, the comparison, the costs, the people who carry them and the date to decide again. `progress-test check proposal.toml` reads it and names each gap with a rule ID and the reason, for example:
 
 | Rule | Finding |
 |---|---|

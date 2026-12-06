@@ -1,0 +1,44 @@
+# The progress-test checklist. Each item is one rule; `progress-test check` reports the
+# items a proposal fails. blocking: true means the proposal cannot be judged until fixed.
+version: 1
+items:
+  - id: PT-01
+    asks: Which problem does the change solve?
+    gap: no problem is named
+    blocking: true
+  - id: PT-02
+    asks: What changes, and which measure will show whether it worked?
+    gap: the change or the measure to check is missing
+    blocking: true
+  - id: PT-03
+    asks: Compared with what?
+    gap: no comparison, or only before and after without a comparison group
+    blocking: true  # a before-and-after comparison alone is reported as a warning
+  - id: PT-04
+    asks: What does it cost, once and every year?
+    gap: no costs, or only one-time costs; gross savings counted as a net benefit
+    blocking: true
+  - id: PT-05
+    asks: Is the result something people can use?
+    gap: spending, activity or gross sales counted as the result, e.g. sales counted as profit
+    blocking: true
+  - id: PT-06
+    asks: When is it reviewed, and what decides continue, redesign or stop?
+    gap: no review date or no decision rule
+    blocking: true
+  - id: PT-07
+    asks: Who is responsible for delivery and reporting?
+    gap: nobody is named
+    blocking: true
+  - id: PT-08
+    asks: Who is affected, who carries the costs, who may lose?
+    gap: no affected people named
+    blocking: false
+  - id: PT-09
+    asks: How are results spread, not only on average?
+    gap: only an average or total is planned
+    blocking: false
+  - id: PT-10
+    asks: If workers are said to gain, what shows it?
+    gap: a worker gain is claimed without wage, hours or job evidence
+    blocking: false

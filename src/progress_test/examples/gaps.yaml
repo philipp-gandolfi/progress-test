@@ -1,0 +1,14 @@
+# MODEL data: an invented proposal with the four gaps the checklist must catch.
+title: "MODEL: Showroom for a regional furniture cluster"
+problem: Small furniture makers sell little outside the region.
+change: Open a shared showroom downtown.
+measure: ""                     # gap: no measure to check
+result_kind: gross-sales        # gap: sales counted as the success, as if they were profit
+comparison: before-after        # gap: before and after, no comparison group
+costs:
+  - {item: Fit-out, kind: one-time}
+  - {item: Rent and staff, kind: recurring}
+responsible: Cluster office
+affected: [member firms, landlord]
+distribution: true
+# gap: no review_date and no decision_rule

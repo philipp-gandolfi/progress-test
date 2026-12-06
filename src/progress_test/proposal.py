@@ -8,6 +8,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 COMPARISONS = {"none", "before-after", "comparison-group", "randomized"}
 RESULT_KINDS = {
     "spending",
@@ -67,7 +69,7 @@ def from_dict(data: dict[str, Any]) -> Proposal:
         costs.append(Cost(item=str(raw.get("item", "")).strip(), kind=kind))
     review = data.get("review_date")
     if review is not None and not isinstance(review, date):
-        raise ValueError("review_date must be a TOML date, for example 2027-06-30")
+        raise ValueError("review_date must be a date, for example 2027-06-30")
     return Proposal(
         title=_str(data, "title") or "untitled",
         problem=_str(data, "problem"),
@@ -87,5 +89,11 @@ def from_dict(data: dict[str, Any]) -> Proposal:
 
 
 def load(path: Path) -> Proposal:
+    """Read a proposal from TOML, or from YAML when the file ends in .yaml or .yml."""
+    if path.suffix.lower() in {".yaml", ".yml"}:
+        data = yaml.safe_load(path.read_text()) or {}
+        if not isinstance(data, dict):
+            raise ValueError("a YAML proposal must be a mapping")
+        return from_dict(data)
     with path.open("rb") as handle:
         return from_dict(tomllib.load(handle))
