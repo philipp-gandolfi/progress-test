@@ -1,0 +1,19 @@
+# MODEL data: an invented proposal that names what the rules ask for.
+title = "MODEL: Shared tool record in a 30-person machine shop"
+problem = "Tools that exist cannot be found and are bought again."
+change = "Labeled storage, one shared record, a purchasing rule that checks the record first."
+responsible = "Shop manager, with the two crib attendants"
+measure = "Duplicate purchases and time spent searching, for comparable jobs"
+result_kind = "outcome"
+comparison = "comparison-group"
+distribution = true
+affected = ["Machinists who change routines", "Purchasing clerk"]
+review_date = 2027-06-30
+decision_rule = "Continue if duplicate purchases fall and search time falls for comparable jobs; redesign if only one falls; stop if neither does."
+claims_worker_gain = true
+worker_evidence = ["hours", "skills"]
+costs = [
+  { item = "Shelving and labels", kind = "one-time" },
+  { item = "Training time", kind = "one-time" },
+  { item = "Keeping the record current", kind = "recurring" },
+]

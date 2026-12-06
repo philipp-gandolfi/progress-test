@@ -1,0 +1,8 @@
+# MODEL data: an invented proposal with typical gaps.
+title = "MODEL: Export push for a regional cluster"
+problem = "Too few small manufacturers sell abroad."
+change = "Pay for booths at two trade shows."
+measure = "Number of firms attending"
+result_kind = "activity"
+comparison = "before-after"
+costs = [{ item = "Booth fees", kind = "one-time" }]
