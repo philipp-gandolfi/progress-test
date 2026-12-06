@@ -22,7 +22,8 @@ def report(p: Proposal, findings: list[Finding]) -> str:
         mark = "BLOCKING" if f.blocking else "warning "
         lines.append(f"  {f.rule} {mark} {f.message}")
     blocking = sum(f.blocking for f in findings)
-    lines.append(f"  Result: {blocking} blocking, {len(findings) - blocking} warnings")
+    warnings = len(findings) - blocking
+    lines.append(f"  Result: {blocking} blocking, {warnings} warning{'' if warnings == 1 else 's'}")
     return "\n".join(lines)
 
 
@@ -61,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         for name in ("gaps.yaml", "weak.toml", "solid.toml"):
             p = _bundled(name)
             print(report(p, check(p)))
-        print("MODEL data: both proposals are invented examples.")
+        print("MODEL data: all three proposals are invented examples.")
         return 0
     p = load(args.path)
     findings = check(p)

@@ -30,7 +30,7 @@ Proposal: MODEL: Showroom for a regional furniture cluster
   PT-03 warning  Only a before-and-after comparison: it cannot separate the change from everything else that happened in the same period.
   PT-05 BLOCKING Success is counted as gross sales. Sales are revenue before costs, not profit, and not a result people can use.
   PT-06 BLOCKING No review date or no rule for continuing, redesigning or stopping.
-  Result: 3 blocking, 1 warnings
+  Result: 3 blocking, 1 warning
 Proposal: MODEL: Export push for a regional cluster
   PT-03 warning  Only a before-and-after comparison: it cannot separate the change from everything else that happened in the same period.
   PT-04 warning  Only one-time costs: operation, upkeep and training continue after the start.
@@ -43,7 +43,7 @@ Proposal: MODEL: Export push for a regional cluster
 Proposal: MODEL: Shared tool record in a 30-person machine shop
   No gaps found by rules PT-01 to PT-10.
   Result: 0 blocking, 0 warnings
-MODEL data: both proposals are invented examples.
+MODEL data: all three proposals are invented examples.
 ```
 
 ## The problem
